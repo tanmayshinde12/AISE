@@ -1,5 +1,58 @@
 # Assignment 07 — AI-Based SRS and Software Documentation Generator
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN DocsGenerator
+
+  STEP 1: DISPLAY menu:
+            1 → SRS (Software Requirement Specification)
+            2 → User Stories
+            3 → Software Documentation
+
+  STEP 2: INPUT choice from user
+
+  STEP 3: IF choice NOT IN [1, 2, 3] THEN
+             PRINT "Invalid choice"
+             STOP
+          END IF
+
+  STEP 4: INPUT project_description from user
+
+  STEP 5: IF project_description is EMPTY THEN
+             PRINT "Description cannot be empty"
+             STOP
+          END IF
+
+  STEP 6: Construct prompt:
+            "You are a professional software engineer.
+             Generate {document_type} for the following project:
+             {project_description}
+             Make it clear, structured, and professional."
+
+  STEP 7: CALL OpenAI API with prompt
+              model ← gpt-4.1-mini
+
+  STEP 8: IF API call SUCCESSFUL THEN
+             PRINT generated documentation
+          ELSE
+             PRINT error message
+          END IF
+
+  STEP 9: STOP
+
+END
+```
+
+> **Document type mapping:**
+> Choice 1 → SRS | Choice 2 → User Stories | Choice 3 → Software Documentation
+
+---
+
+
+
 ## Problem Statement
 
 Build an AI-powered tool that uses the **OpenAI GPT API** to automatically generate professional software engineering documents from a natural-language project description. Supported document types are **SRS (Software Requirement Specification)**, **User Stories**, and **Software Documentation**.

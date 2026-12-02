@@ -1,5 +1,49 @@
 # Assignment 01 — Vacuum Cleaner Agent (Simple Reflex Agent)
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN VacuumCleanerAgent
+
+  INPUT:
+    roomA_state  ← Dirty / Clean
+    roomB_state  ← Dirty / Clean
+    location     ← A / B
+
+  REPEAT:
+
+    STEP 1: Observe current location and room state.
+
+    STEP 2: IF state[location] == "Dirty" THEN
+               Action ← SUCK
+               state[location] ← "Clean"
+               PRINT "Action: SUCK at Room", location
+
+            ELSE IF location == "A" THEN
+               Action ← MOVE RIGHT
+               location ← "B"
+               PRINT "Action: MOVE RIGHT to Room B"
+
+            ELSE IF location == "B" THEN
+               Action ← MOVE LEFT
+               location ← "A"
+               PRINT "Action: MOVE LEFT to Room A"
+
+    STEP 3: IF state["A"] == "Clean" AND state["B"] == "Clean" THEN
+               PRINT "All rooms are clean."
+               STOP
+
+  END REPEAT
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Simulate a two-room vacuum cleaner agent that uses a **Simple Reflex Agent** strategy to clean rooms A and B. The agent reacts purely to its current percept (location + room state) without maintaining any memory of past actions.

@@ -1,5 +1,78 @@
 # Assignment 05 — Hill Climbing Algorithm for N-Queens Problem
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN NQueens_HillClimbing
+
+  INPUT:
+    N  ← board size (number of queens)
+
+  FUNCTION calculate_conflicts (state):
+    conflicts ← 0
+    FOR i ← 0 TO N-1 DO
+      FOR j ← i+1 TO N-1 DO
+        IF state[i] == state[j] THEN
+           conflicts ← conflicts + 1   ← same row
+        END IF
+        IF | state[i] - state[j] | == | i - j | THEN
+           conflicts ← conflicts + 1   ← same diagonal
+        END IF
+      END FOR
+    END FOR
+    RETURN conflicts
+  END FUNCTION
+
+  REPEAT  ← random restart loop
+
+    STEP 1: Generate random initial state:
+            state ← [ random row for each column in 0..N-1 ]
+
+    REPEAT  ← hill climbing loop
+
+      STEP 2: current_conflicts ← calculate_conflicts (state)
+
+      STEP 3: IF current_conflicts == 0 THEN
+                 PRINT solution and chessboard
+                 STOP
+              END IF
+
+      STEP 4: best_state     ← state
+              best_conflicts ← current_conflicts
+
+      STEP 5: FOR each column col in 0..N-1 DO
+                FOR each row in 0..N-1 DO
+                  IF row == state[col] THEN
+                     SKIP   ← same position, no change
+                  END IF
+                  neighbour        ← copy of state
+                  neighbour[col]   ← row
+                  IF calculate_conflicts(neighbour) < best_conflicts THEN
+                     best_conflicts ← calculate_conflicts(neighbour)
+                     best_state     ← neighbour
+                  END IF
+                END FOR
+              END FOR
+
+      STEP 6: IF best_conflicts >= current_conflicts THEN
+                 BREAK   ← stuck at local minimum, restart
+              END IF
+
+      STEP 7: state ← best_state
+
+    END REPEAT
+
+  END REPEAT
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Solve the **N-Queens problem** using the **Hill Climbing** algorithm. Place N queens on an N×N chessboard such that no two queens threaten each other — no two queens share the same row, column, or diagonal.

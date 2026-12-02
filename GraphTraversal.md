@@ -1,5 +1,61 @@
 # Assignment 02 — BFS and DFS Graph Traversal
 
+---
+
+## Algorithm (Pseudocode)
+
+### BFS — Breadth First Search
+
+```
+BEGIN BFS
+
+  INPUT:
+    graph  ← adjacency list
+    start  ← starting node
+
+  STEP 1: Initialize visited ← [ ]
+  STEP 2: Initialize queue   ← [ start ]
+
+  STEP 3: WHILE queue is NOT empty DO
+
+            STEP 3a: node ← remove first element from queue
+
+            STEP 3b: IF node NOT IN visited THEN
+                        Add node to visited
+                        FOR each neighbour of node DO
+                           Add neighbour to end of queue
+                        END FOR
+                     END IF
+
+          END WHILE
+
+  STEP 4: RETURN visited
+
+END
+```
+
+### DFS — Depth First Search
+
+```
+BEGIN DFS (graph, start, visited = [ ])
+
+  STEP 1: Add start to visited
+
+  STEP 2: FOR each neighbour of start DO
+              IF neighbour NOT IN visited THEN
+                 CALL DFS (graph, neighbour, visited)
+              END IF
+          END FOR
+
+  STEP 3: RETURN visited
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Implement **Breadth-First Search (BFS)** and **Depth-First Search (DFS)** to traverse an undirected/directed graph and print the order in which nodes are visited starting from a given node.

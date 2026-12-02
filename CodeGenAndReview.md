@@ -1,5 +1,86 @@
 # Assignment 08 — AI-Based Source Code Generator and Code Reviewer
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN CodeGenAndReview
+
+  STEP 1: DISPLAY menu:
+            1 → Generate Source Code
+            2 → Review Source Code
+
+  STEP 2: INPUT choice from user
+
+  ════════════════════════════════════════
+  MODE 1: Generate Source Code
+  ════════════════════════════════════════
+
+  IF choice == 1 THEN
+
+    STEP 3: INPUT language     ← programming language from user
+    STEP 4: INPUT task         ← task description from user
+
+    STEP 5: Construct generation prompt:
+              "Generate source code for the following task.
+               Programming Language: {language}
+               Task Description: {task}
+               Requirements:
+                 - Write clear and readable code.
+                 - Follow standard coding conventions.
+                 - Include comments where necessary.
+                 - Provide only the source code."
+
+    STEP 6: CALL OpenAI API with prompt
+    STEP 7: PRINT generated source code
+
+  END IF
+
+  ════════════════════════════════════════
+  MODE 2: Review Source Code
+  ════════════════════════════════════════
+
+  IF choice == 2 THEN
+
+    STEP 3: INPUT language  ← programming language from user
+
+    STEP 4: INPUT source code line by line
+            REPEAT:
+              Read one line
+              IF line == "END" THEN STOP input
+            END REPEAT
+            code ← all lines joined
+
+    STEP 5: Construct review prompt:
+              "Review the following {language} source code.
+               Analyze for:
+                 1. Syntax and logical errors
+                 2. Potential bugs
+                 3. Security issues
+                 4. Performance improvements
+                 5. Code readability and best practices
+               Source Code:
+               {code}"
+
+    STEP 6: CALL OpenAI API with prompt
+    STEP 7: PRINT code review report
+
+  END IF
+
+  STEP 8: IF API call FAILED THEN
+             PRINT error message
+          END IF
+
+  STEP 9: STOP
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Build a two-mode AI tool that uses the **OpenAI GPT API** to either:

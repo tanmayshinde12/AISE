@@ -1,5 +1,55 @@
 # Assignment 03 — Uniform Cost Search (UCS)
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN UniformCostSearch
+
+  INPUT:
+    graph  ← weighted adjacency list
+    start  ← starting node
+    goal   ← goal node
+
+  STEP 1: Initialize priority_queue ← [ (0, start, [start]) ]
+  STEP 2: Initialize best_cost      ← { start: 0 }
+
+  STEP 3: WHILE priority_queue is NOT empty DO
+
+            STEP 3a: Pop (cost, node, path) with MINIMUM cost
+                     from priority_queue
+
+            STEP 3b: IF cost > best_cost[node] THEN
+                        SKIP  ← stale entry, ignore
+                     END IF
+
+            STEP 3c: PRINT "Visiting:", node, "| Cost:", cost
+
+            STEP 3d: IF node == goal THEN
+                        RETURN (path, cost)
+                     END IF
+
+            STEP 3e: FOR each (neighbour, edge_cost) of node DO
+                        new_cost ← cost + edge_cost
+                        IF new_cost < best_cost[neighbour] THEN
+                           best_cost[neighbour] ← new_cost
+                           Push (new_cost, neighbour, path + [neighbour])
+                               into priority_queue
+                        END IF
+                     END FOR
+
+          END WHILE
+
+  STEP 4: RETURN (None, ∞)   ← goal not reachable
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Implement **Uniform Cost Search (UCS)** on a weighted directed graph to find the **least-cost path** from a start node to a goal node.

@@ -1,5 +1,83 @@
 # Assignment 09 — AI-Based Unit Test Case Generator and Bug Detector
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN TestGenAndBugDetect
+
+  STEP 1: DISPLAY menu:
+            1 → Generate Unit Test Cases
+            2 → Detect Bugs in Python Code
+
+  STEP 2: INPUT choice from user
+
+  STEP 3: INPUT Python source code line by line
+          REPEAT:
+            Read one line
+            IF line == "END" THEN STOP input
+          END REPEAT
+          code ← all lines joined
+
+  STEP 4: IF code is EMPTY THEN
+             PRINT "Source code cannot be empty"
+             STOP
+          END IF
+
+  ════════════════════════════════════════
+  MODE 1: Generate Unit Test Cases
+  ════════════════════════════════════════
+
+  IF choice == 1 THEN
+
+    STEP 5: Construct test-generation prompt:
+              "You are a software testing expert.
+               Analyze the following Python code and generate
+               unittest test cases.
+               Include: normal, boundary, and invalid input cases.
+               Provide complete, executable test code.
+               Code: {code}"
+
+  END IF
+
+  ════════════════════════════════════════
+  MODE 2: Detect Bugs
+  ════════════════════════════════════════
+
+  IF choice == 2 THEN
+
+    STEP 5: Construct bug-detection prompt:
+              "You are a Python code analysis expert.
+               Analyze the following code for:
+                 1. Syntax errors
+                 2. Logical errors
+                 3. Runtime errors
+                 4. Boundary condition issues
+                 5. Security problems
+               For each issue found, explain it and suggest a fix.
+               Code: {code}"
+
+  END IF
+
+  STEP 6: CALL OpenAI API with prompt
+              model ← gpt-4.1-mini
+
+  STEP 7: IF API call SUCCESSFUL THEN
+             PRINT generated result
+          ELSE
+             PRINT error message
+          END IF
+
+  STEP 8: STOP
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Build an AI-powered tool that uses the **OpenAI GPT API** to either:

@@ -1,5 +1,70 @@
 # Assignment 06 — CSP using Backtracking: Map Coloring
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN MapColoring_CSP
+
+  INPUT:
+    graph   ← adjacency list of regions
+    colors  ← list of available colors
+
+  STEP 1: Initialize color_assignment ← { }   ← empty dictionary
+
+  FUNCTION is_safe (region, color):
+    FOR each neighbour of region DO
+      IF color_assignment[neighbour] == color THEN
+         RETURN False   ← conflict found
+      END IF
+    END FOR
+    RETURN True   ← safe to assign
+  END FUNCTION
+
+  FUNCTION backtracking (regions):
+
+    STEP A: IF all regions are colored THEN
+               RETURN True   ← solution found
+            END IF
+
+    STEP B: Select next uncolored region
+
+    STEP C: FOR each color in colors DO
+
+              IF is_safe (region, color) THEN
+
+                 Assign color_assignment[region] ← color
+
+                 IF backtracking (regions) == True THEN
+                    RETURN True
+                 END IF
+
+                 REMOVE color_assignment[region]   ← BACKTRACK
+
+              END IF
+
+            END FOR
+
+    STEP D: RETURN False   ← no color worked, trigger backtrack
+
+  END FUNCTION
+
+  STEP 2: CALL backtracking (regions)
+
+  STEP 3: IF solution found THEN
+             PRINT color_assignment
+          ELSE
+             PRINT "No solution exists"
+          END IF
+
+END
+```
+
+---
+
+
+
 ## Problem Statement
 
 Solve the **Map Coloring Problem** using **Constraint Satisfaction Problem (CSP)** with **Backtracking**. Color regions of a map such that no two adjacent regions share the same color.

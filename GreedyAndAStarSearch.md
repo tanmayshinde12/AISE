@@ -1,5 +1,104 @@
 # Assignment 04 — Greedy Best-First Search and A* Search
 
+---
+
+## Algorithm (Pseudocode)
+
+### Greedy Best-First Search
+
+```
+BEGIN GreedyBestFirstSearch
+
+  INPUT:
+    graph      ← weighted adjacency list
+    heuristic  ← h(n) value for each node
+    start      ← starting node
+    goal       ← goal node
+
+  STEP 1: Initialize priority_queue ← [ (h(start), start, [start]) ]
+  STEP 2: Initialize visited        ← { }
+
+  STEP 3: WHILE priority_queue is NOT empty DO
+
+            STEP 3a: Pop (h, node, path) with SMALLEST h
+                     from priority_queue
+
+            STEP 3b: IF node IN visited THEN
+                        SKIP
+                     END IF
+
+            STEP 3c: Mark node as visited
+
+            STEP 3d: IF node == goal THEN
+                        RETURN path
+                     END IF
+
+            STEP 3e: FOR each (neighbour, cost) of node DO
+                        IF neighbour NOT IN visited THEN
+                           Push (h(neighbour), neighbour, path + [neighbour])
+                               into priority_queue
+                        END IF
+                     END FOR
+
+          END WHILE
+
+  STEP 4: RETURN None   ← no path found
+
+END
+```
+
+### A* Search
+
+```
+BEGIN AStarSearch
+
+  INPUT:
+    graph      ← weighted adjacency list
+    heuristic  ← h(n) value for each node
+    start      ← starting node
+    goal       ← goal node
+
+  STEP 1: Initialize priority_queue ← [ (h(start), 0, start, [start]) ]
+                     where f = h(start), g = 0
+  STEP 2: Initialize best_cost      ← { start: 0 }
+
+  STEP 3: WHILE priority_queue is NOT empty DO
+
+            STEP 3a: Pop (f, g, node, path) with SMALLEST f
+                     from priority_queue
+
+            STEP 3b: IF g > best_cost[node] THEN
+                        SKIP  ← stale entry
+                     END IF
+
+            STEP 3c: IF node == goal THEN
+                        RETURN (path, g)
+                     END IF
+
+            STEP 3d: FOR each (neighbour, edge_cost) of node DO
+                        new_g ← g + edge_cost
+                        IF new_g < best_cost[neighbour] THEN
+                           best_cost[neighbour] ← new_g
+                           new_f ← new_g + h(neighbour)
+                           Push (new_f, new_g, neighbour, path + [neighbour])
+                               into priority_queue
+                        END IF
+                     END FOR
+
+          END WHILE
+
+  STEP 4: RETURN (None, ∞)   ← no path found
+
+END
+```
+
+> **Key difference:** Greedy uses only `h(n)` as priority; A* uses `f(n) = g(n) + h(n)`.
+> A* guarantees the optimal path when the heuristic is admissible (never overestimates).
+
+---
+
+
+
 ## Problem Statement
 
 Implement and compare two informed search algorithms — **Greedy Best-First Search** and **A\* Search** — on a weighted graph. Both algorithms use a **heuristic function** that estimates the remaining cost to the goal.

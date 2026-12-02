@@ -1,5 +1,97 @@
 # Assignment 10 — AI-Assisted Software Engineering Tool
 
+---
+
+## Algorithm (Pseudocode)
+
+```
+BEGIN AllInOneSETool
+
+  STEP 1: DISPLAY menu:
+            1 → Generate SRS
+            2 → Generate Source Code
+            3 → Review Source Code
+            4 → Generate Unit Test Cases
+
+  STEP 2: INPUT choice from user
+
+  ════════════════════════════════════════
+  MODE 1: Generate SRS
+  ════════════════════════════════════════
+
+  IF choice == 1 THEN
+    INPUT project_description
+    prompt ← generate_srs (project_description)
+  END IF
+
+  ════════════════════════════════════════
+  MODE 2: Generate Source Code
+  ════════════════════════════════════════
+
+  IF choice == 2 THEN
+    INPUT language
+    INPUT requirement_description
+    prompt ← generate_code (requirement_description, language)
+  END IF
+
+  ════════════════════════════════════════
+  MODE 3: Review Source Code
+  ════════════════════════════════════════
+
+  IF choice == 3 THEN
+    INPUT source code line by line
+    REPEAT:
+      Read one line
+      IF line == "END" THEN STOP input
+    END REPEAT
+    code   ← all lines joined
+    prompt ← review_code (code)
+  END IF
+
+  ════════════════════════════════════════
+  MODE 4: Generate Unit Test Cases
+  ════════════════════════════════════════
+
+  IF choice == 4 THEN
+    INPUT source code line by line
+    REPEAT:
+      Read one line
+      IF line == "END" THEN STOP input
+    END REPEAT
+    code   ← all lines joined
+    prompt ← generate_tests (code)
+  END IF
+
+  ════════════════════════════════════════
+  CENTRAL AI FUNCTION — ask_ai(prompt)
+  ════════════════════════════════════════
+
+  STEP 3: Pass selected prompt to ask_ai (prompt)
+              CALL OpenAI API with model gpt-4.1-mini
+
+  STEP 4: IF API call SUCCESSFUL THEN
+             result ← response.output_text
+             PRINT "AI-GENERATED RESULT:"
+             PRINT result
+          ELSE
+             PRINT "Unable to process request"
+             PRINT error message
+          END IF
+
+  STEP 5: STOP
+
+END
+```
+
+> **Function Dispatch Pattern:** Each menu choice maps to a dedicated
+> prompt-building function. All functions pass their result to the
+> single central `ask_ai(prompt)` function, keeping the code clean
+> and extensible.
+
+---
+
+
+
 ## Problem Statement
 
 Build a comprehensive **AI-Assisted Software Engineering Tool** that integrates multiple AI-powered capabilities in a single menu-driven program using the **OpenAI GPT API**:
